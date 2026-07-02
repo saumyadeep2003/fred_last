@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fred again.. — last window · SAØN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#160d20;
+    --plum:#2c1330;
+    --wine:#4a1730;
+    --ember:#ff5c2e;
+    --amber:#ffab48;
+    --glow:#ffcf7a;
+    --cream:#fbe9d6;
+    --cream-dim:#cbb3a8;
+    --wa:#25d366;
+    --line:rgba(251,233,214,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--night);
+    color:var(--cream);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 22px}
+
+  /* ---------- ambient dusk sky ---------- */
+  .sky{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(120% 80% at 50% 118%, var(--ember) 0%, rgba(255,92,46,0) 42%),
+      radial-gradient(140% 90% at 50% 128%, var(--amber) 0%, rgba(255,171,72,0) 30%),
+      linear-gradient(180deg, var(--night) 0%, var(--plum) 46%, var(--wine) 80%, #6b1f2e 100%);
+  }
+  .sun{
+    position:fixed;left:50%;bottom:-42vw;transform:translateX(-50%);
+    width:66vw;height:66vw;max-width:440px;max-height:440px;z-index:-1;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, var(--glow) 0%, var(--amber) 38%, var(--ember) 70%, rgba(255,92,46,0) 72%);
+    filter:blur(2px);
+    animation:rise 9s ease-in-out infinite alternate;
+  }
+  @keyframes rise{from{bottom:-46vw;opacity:.82}to{bottom:-38vw;opacity:1}}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ---------- gate ---------- */
+  .gate{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px;
+    background:linear-gradient(180deg, rgba(22,13,32,.72), rgba(74,23,48,.55));
+    backdrop-filter:blur(2px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .gate.open{opacity:0;transform:scale(1.04);pointer-events:none}
+  .gate .eyebrow{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  .gate h1{font-family:'Caveat',cursive;font-size:clamp(58px,17vw,104px);line-height:.9;margin:14px 0 4px;color:var(--cream);font-weight:700}
+  .gate .sub{font-family:'Space Grotesk';font-size:clamp(15px,4.4vw,19px);color:var(--cream-dim);max-width:340px;margin-bottom:34px}
+  .gate .sub b{color:var(--glow);font-weight:600}
+  .enter{
+    font-family:'Space Grotesk';font-weight:600;font-size:17px;letter-spacing:.02em;
+    color:var(--night);background:var(--cream);
+    border:none;border-radius:100px;padding:16px 40px;cursor:pointer;
+    box-shadow:0 0 0 0 rgba(255,171,72,.7);
+    animation:pulse 2.4s ease-out infinite;
+    transition:transform .15s ease;
+  }
+  .enter:hover{transform:translateY(-2px)}
+  .enter:active{transform:translateY(0)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,171,72,.55)}70%{box-shadow:0 0 0 22px rgba(255,171,72,0)}100%{box-shadow:0 0 0 0 rgba(255,171,72,0)}}
+
+  /* ---------- main ---------- */
+  main{opacity:0;transition:opacity .8s ease .2s}
+  main.show{opacity:1}
+  section{padding:34px 0}
+  .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);font-weight:600;display:block;margin-bottom:12px}
+  .scrawl{font-family:'Caveat',cursive;font-weight:700;color:var(--glow)}
+
+  /* hero */
+  .hero{padding-top:52px;text-align:center}
+  .hero h2{font-family:'Space Grotesk';font-weight:700;font-size:clamp(30px,8.5vw,46px);line-height:1.02;letter-spacing:-.02em}
+  .hero h2 .fa{font-family:'Caveat',cursive;font-weight:700;font-size:1.32em;color:var(--cream);display:block}
+  .hero p.lead{color:var(--cream-dim);font-family:'Space Grotesk';font-size:16px;margin-top:14px}
+  .hero p.lead b{color:var(--glow)}
+
+  /* countdown ticket */
+  .ticket{
+    margin:30px auto 0;max-width:440px;
+    background:linear-gradient(165deg, rgba(251,233,214,.09), rgba(251,233,214,.03));
+    border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;
+    position:relative;box-shadow:0 24px 60px -30px rgba(0,0,0,.7);
+    backdrop-filter:blur(6px);
+  }
+  .ticket::before,.ticket::after{
+    content:'';position:absolute;top:50%;width:22px;height:22px;border-radius:50%;
+    background:var(--night);transform:translateY(-50%);
+  }
+  .ticket::before{left:-11px}
+  .ticket::after{right:-11px}
+  .cd-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  .cd-label .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-right:7px;vertical-align:middle;animation:blink 1.3s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .cd-title{font-family:'Space Grotesk';font-weight:600;font-size:19px;margin:6px 0 16px;color:var(--cream)}
+  .clock{display:flex;justify-content:center;gap:8px}
+  .unit{flex:1;max-width:82px;background:rgba(22,13,32,.5);border:1px solid var(--line);border-radius:13px;padding:12px 4px 8px}
+  .unit .num{font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,9vw,40px);line-height:1;letter-spacing:-.02em;color:var(--cream);font-variant-numeric:tabular-nums}
+  .unit .cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin-top:6px}
+  .sched{display:flex;gap:10px;margin-top:18px}
+  .sched .row{flex:1;background:rgba(22,13,32,.4);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
+  .sched .t{font-family:'Space Grotesk';font-weight:700;font-size:17px;color:var(--glow)}
+  .sched .d{font-size:11px;color:var(--cream-dim);letter-spacing:.04em;margin-top:2px}
+  .bms{
+    display:block;text-align:center;margin-top:18px;text-decoration:none;
+    font-family:'Space Grotesk';font-weight:600;font-size:15px;
+    color:var(--cream-dim);background:rgba(22,13,32,.4);
+    border:1px dashed var(--line);border-radius:100px;padding:14px;
+    transition:all .2s ease;pointer-events:none;
+  }
+  .bms.live{
+    color:var(--night);background:linear-gradient(90deg,var(--amber),var(--ember));
+    border:1px solid transparent;pointer-events:auto;
+    box-shadow:0 10px 30px -8px rgba(255,92,46,.6);
+    animation:pulse2 1.8s ease-out infinite;
+  }
+  @keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(255,92,46,.5)}70%{box-shadow:0 0 0 16px rgba(255,92,46,0)}100%{box-shadow:0 0 0 0 rgba(255,92,46,0)}}
+
+  /* M-ticket note */
+  .note{
+    background:linear-gradient(165deg, rgba(255,92,46,.14), rgba(255,171,72,.06));
+    border:1px solid rgba(255,171,72,.25);border-radius:20px;padding:22px 22px 24px;
+    position:relative;overflow:hidden;
+  }
+  .note .tag{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-bottom:8px}
+  .note h3{font-family:'Space Grotesk';font-weight:700;font-size:20px;margin-bottom:6px}
+  .note .hand{font-family:'Caveat',cursive;font-size:23px;line-height:1.25;color:var(--cream);margin-top:12px}
+  .note .hand b{color:var(--glow)}
+
+  /* section headings */
+  .sec-h{font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-.01em;margin-bottom:16px}
+
+  /* shows */
+  .shows{display:flex;flex-direction:column;gap:11px}
+  .show{
+    display:flex;align-items:center;gap:14px;
+    background:rgba(251,233,214,.05);border:1px solid var(--line);border-radius:15px;padding:15px 17px;
+  }
+  .show .date{font-family:'Space Grotesk';font-weight:700;text-align:center;line-height:1;min-width:52px}
+  .show .date .day{font-size:26px;color:var(--glow)}
+  .show .date .mon{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin-top:3px;display:block}
+  .show .info .city{font-family:'Space Grotesk';font-weight:600;font-size:17px}
+  .show .info .venue{font-size:13px;color:var(--cream-dim)}
+
+  /* prices */
+  .prices{display:flex;gap:11px}
+  .price{flex:1;background:rgba(251,233,214,.05);border:1px solid var(--line);border-radius:15px;padding:16px 12px;text-align:center}
+  .price .cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  .price .amt{font-family:'Space Grotesk';font-weight:700;font-size:clamp(20px,6vw,26px);margin-top:8px;letter-spacing:-.02em}
+  .price .amt .r{font-size:.62em;color:var(--cream-dim);font-weight:500}
+  .price small{display:block;font-size:10.5px;color:var(--cream-dim);margin-top:5px}
+  .price.plus{border-color:rgba(255,171,72,.3)}
+
+  /* battle plan */
+  .plan{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .plan li{display:flex;gap:14px;align-items:flex-start}
+  .plan .n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(255,171,72,.15);border:1px solid rgba(255,171,72,.35);color:var(--glow);font-family:'Space Grotesk';font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .plan .txt{font-size:15px;color:var(--cream);padding-top:3px}
+  .plan .txt b{color:var(--glow);font-weight:600}
+
+  /* whatsapp cta */
+  .wa-sec{text-align:center}
+  .wa-card{
+    background:linear-gradient(165deg, rgba(37,211,102,.14), rgba(37,211,102,.04));
+    border:1px solid rgba(37,211,102,.3);border-radius:22px;padding:28px 24px;
+  }
+  .wa-card h3{font-family:'Space Grotesk';font-weight:700;font-size:22px;margin-bottom:8px}
+  .wa-card p{color:var(--cream-dim);font-size:15px;max-width:400px;margin:0 auto 20px}
+  .wa-card .scrawl{font-size:26px;display:block;margin-bottom:6px}
+  .wa-btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-family:'Space Grotesk';font-weight:700;font-size:17px;
+    color:#04220f;background:var(--wa);border-radius:100px;padding:16px 34px;
+    box-shadow:0 12px 34px -10px rgba(37,211,102,.7);
+    transition:transform .15s ease;
+  }
+  .wa-btn:hover{transform:translateY(-2px)}
+  .wa-btn svg{width:22px;height:22px}
+
+  /* footer */
+  footer{text-align:center;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:20px}
+  .badges{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+  .badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-weight:500}
+  .sign{font-family:'Caveat',cursive;font-size:30px;color:var(--glow)}
+  .sign span{display:block;font-family:'Inter';font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin-top:2px}
+  .disc{font-size:11px;color:var(--cream-dim);opacity:.7;margin-top:18px;line-height:1.5;max-width:420px;margin-left:auto;margin-right:auto}
+
+  @media (max-width:420px){
+    .sched{flex-direction:column}
+    .clock{gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sun,.enter,.bms.live{animation:none}
+    *{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="sun"></div>
+<div class="grain"></div>
+
+<!-- GATE -->
+<div class="gate" id="gate">
+  <span class="eyebrow">SAØN presents</span>
+  <h1>fred again..</h1>
+  <p class="sub">the presale's done. only the <b>general sale</b> is left — the last window to get in.</p>
+  <button class="enter" id="enterBtn">i'm ready →</button>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="eyebrow">fred again.. // india tour 2026</span>
+      <h2><span class="fa">this is the last window.</span></h2>
+      <p class="lead">no presale left, no rupay round. <b>general sale is the only door.</b> here's your battle plan for tomorrow.</p>
+
+      <!-- countdown ticket -->
+      <div class="ticket">
+        <div class="cd-label"><span class="dot"></span><span id="cdState">counting down to</span></div>
+        <div class="cd-title" id="cdTitle">waiting rooms open</div>
+        <div class="clock">
+          <div class="unit"><div class="num" id="d">00</div><div class="cap">days</div></div>
+          <div class="unit"><div class="num" id="h">00</div><div class="cap">hrs</div></div>
+          <div class="unit"><div class="num" id="m">00</div><div class="cap">min</div></div>
+          <div class="unit"><div class="num" id="s">00</div><div class="cap">sec</div></div>
+        </div>
+        <div class="sched">
+          <div class="row"><div class="t">3:30 PM</div><div class="d">waiting rooms open · Jul 3</div></div>
+          <div class="row"><div class="t">4:00 PM</div><div class="d">sale goes live · Jul 3</div></div>
+        </div>
+        <a class="bms" id="bmsBtn" href="https://in.bookmyshow.com/events/fred-again-india-tour-2026/ET00503973" target="_blank" rel="noopener">opens at 4:00 PM →</a>
+      </div>
+    </section>
+
+    <!-- M-TICKET NOTE -->
+    <section>
+      <div class="note">
+        <span class="tag">📱 heads up — m-ticket only</span>
+        <h3>no wristbands this time.</h3>
+        <p style="color:var(--cream-dim);font-size:14.5px">entry is a mobile ticket on your phone. no physical bands are being handed out for these shows.</p>
+        <p class="hand">and if you collect bands like i do — i know, it stings a little. i felt it too. <b>this time the ticket in your phone is the keepsake. we'll make it count on the floor.</b></p>
+      </div>
+    </section>
+
+    <!-- SHOWS -->
+    <section>
+      <span class="eyebrow">the shows</span>
+      <div class="shows">
+        <div class="show">
+          <div class="date"><div class="day">05</div><span class="mon">Dec</span></div>
+          <div class="info"><div class="city">Delhi NCR</div><div class="venue">Leisure Valley Ground</div></div>
+        </div>
+        <div class="show">
+          <div class="date"><div class="day">09</div><span class="mon">Dec</span></div>
+          <div class="info"><div class="city">Mumbai</div><div class="venue">Mahalaxmi Race Course</div></div>
+        </div>
+        <div class="show">
+          <div class="date"><div class="day">13</div><span class="mon">Dec</span></div>
+          <div class="info"><div class="city">Bengaluru</div><div class="venue">NICE Grounds</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section>
+      <span class="eyebrow">the tickets</span>
+      <div class="prices">
+        <div class="price"><div class="cat">Student GA</div><div class="amt"><span class="r">₹</span>1,750</div><small>GA area · valid student ID</small></div>
+        <div class="price"><div class="cat">GA</div><div class="amt"><span class="r">₹</span>3,500</div><small>general admission</small></div>
+        <div class="price plus"><div class="cat">GA+</div><div class="amt"><span class="r">~₹</span>6,000</div><small>verify on BMS</small></div>
+      </div>
+    </section>
+
+    <!-- BATTLE PLAN -->
+    <section>
+      <span class="eyebrow">your 4pm battle plan</span>
+      <h3 class="sec-h">be ready before 3:30, not at 4.</h3>
+      <ol class="plan">
+        <li><span class="n">1</span><span class="txt">Be <b>logged into BookMyShow</b> (app + web) well before 3:30 PM.</span></li>
+        <li><span class="n">2</span><span class="txt">Join the <b>waiting room at 3:30 PM</b> — don't wait for 4. Getting in early = better queue position.</span></li>
+        <li><span class="n">3</span><span class="txt"><b>Don't refresh</b> the waiting room. Refreshing can throw you to the back.</span></li>
+        <li><span class="n">4</span><span class="txt">Have your <b>payment ready</b> — UPI / card saved, good balance. You get a short timer to pay.</span></li>
+        <li><span class="n">5</span><span class="txt">Decide your <b>city + tier now</b>. Cheaper tiers go first — no deliberating at 4.</span></li>
+      </ol>
+    </section>
+
+    <!-- WHATSAPP -->
+    <section class="wa-sec">
+      <div class="wa-card">
+        <span class="scrawl">don't go alone.</span>
+        <h3>join the ticket-day group</h3>
+        <p>i made a WhatsApp group to sort out waiting-room panic together, share what's working live, and find people to actually go to fred again.. with.</p>
+        <a class="wa-btn" href="https://chat.whatsapp.com/FtERxActMesBPOB86pSVcL?mode=gi_t" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.3-.4-4.7-1.2l-.3-.2-3.5.9.9-3.4-.2-.4A9.4 9.4 0 012.5 12 9.5 9.5 0 0112 2.5 9.5 9.5 0 0121.5 12 9.5 9.5 0 0112 21.5M12 .5A11.5 11.5 0 00.5 12c0 2 .5 3.9 1.5 5.6L.5 23.5l6-1.6a11.5 11.5 0 005.5 1.4A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5"/></svg>
+          Join the WhatsApp group
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="badges">
+        <span class="badge">18+ only</span>
+        <span class="badge">carry photo ID</span>
+        <span class="badge">BookMyShow only</span>
+        <span class="badge">full live show</span>
+      </div>
+      <div class="sign">SAØN<span>see you on the floor 🌅</span></div>
+      <p class="disc">Ticket-day companion — not an official BookMyShow page. Sale times shown in IST. GA+ tier reported by one outlet; confirm final pricing & city-wise timing on the official BookMyShow event page before you buy.</p>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+  // ---- gate ----
+  var gate = document.getElementById('gate');
+  var main = document.getElementById('main');
+  document.getElementById('enterBtn').addEventListener('click', function(){
+    gate.classList.add('open');
+    main.classList.add('show');
+    setTimeout(function(){ gate.style.display='none'; }, 650);
+  });
+
+  // ---- countdown (fixed IST instants) ----
+  // 3:30 PM IST Jul 3 2026 = 10:00 UTC ; 4:00 PM IST = 10:30 UTC
+  var WAIT = Date.UTC(2026, 6, 3, 10, 0, 0);
+  var SALE = Date.UTC(2026, 6, 3, 10, 30, 0);
+  var els = {
+    d:document.getElementById('d'), h:document.getElementById('h'),
+    m:document.getElementById('m'), s:document.getElementById('s'),
+    state:document.getElementById('cdState'), title:document.getElementById('cdTitle'),
+    bms:document.getElementById('bmsBtn')
+  };
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var now = Date.now();
+    var target, title, state;
+    if(now < WAIT){ target=WAIT; title='waiting rooms open'; state='counting down to'; }
+    else if(now < SALE){ target=SALE; title='sale goes LIVE'; state='waiting room open — sale in'; els.bms.textContent='waiting room live — get in →'; }
+    else { // live
+      els.state.textContent='the sale is'; els.title.textContent='LIVE NOW — go go go';
+      els.d.textContent='00';els.h.textContent='00';els.m.textContent='00';els.s.textContent='00';
+      els.bms.classList.add('live'); els.bms.textContent='Open BookMyShow now →';
+      return;
+    }
+    els.state.textContent=state; els.title.textContent=title;
+    var diff = Math.max(0, target-now);
+    var sec = Math.floor(diff/1000);
+    els.d.textContent=pad(Math.floor(sec/86400));
+    els.h.textContent=pad(Math.floor(sec%86400/3600));
+    els.m.textContent=pad(Math.floor(sec%3600/60));
+    els.s.textContent=pad(sec%60);
+    if(now>=WAIT){ els.bms.style.color='var(--glow)'; els.bms.style.borderStyle='solid'; }
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
